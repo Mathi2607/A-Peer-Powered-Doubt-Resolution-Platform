@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+<!-- TOP BAR -->
+<div class="topbar">
+
+    <div class="top-left">
+        <a href="/profile" class="profile-icon">
+            <img src="/static/images/logo.png">
+        </a>
+        <span class="username">{{username}}</span>
+    </div>
+
+    <div class="top-center">
+        <h1 class="title">A Peer Powered Doubt Resolution Platform</h1>
+    </div>
+
+</div>
+
+<!-- RIGHT CONTENT -->
+<div class="content">
+
+    <form action="/search" method="POST" class="search-form">
+        <input type="text" name="skill" placeholder="Search skill...">
+        <button class="btn">Search</button>
+    </form>
+
+    <p class="description">
+        Connect with other students and learn new skills by sharing knowledge.
+    </p>
+
+    <div class="user-results">
+
+        {% if users %}
+        <h2>Available Mentors</h2>
+
+        {% for user in users %}
+        <div class="user-card">
+            <div>
+                <h3>{{user.username}}</h3>
+            </div>
+            <a href="/mentor/{{user.username}}" class="btn view-btn">View</a>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        {% if videos %}
+        <h2>No mentor found. Suggested Learning Videos</h2>
+
+        {% for v in videos %}
+        <div class="user-card">
+            <div>
+                <h3>{{v.title}}</h3>
+            </div>
+            <a href="{{v.link}}" target="_blank" class="btn view-btn">Watch</a>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="profile-body">
+
+<div class="profile-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="profile-left">
+
+        <div class="profile-card">
+            <h2>User Profile</h2>
+
+            <p>ID : {{user.id}}</p>
+            <p>Username : {{user.username}}</p>
+            <p>Email : {{user.email}}</p>
+            <p>Phone : {{user.phone}}</p>
+            <p>Education : {{user.education}}</p>
+            <p>Skill : {{user.skill}}</p>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="profile-actions">
+            <button onclick="showEdit()" class="btn">Edit Profile</button>
+            <!-- EDIT FORM -->
+            <div id="editForm" class="inline-form">
+                <form method="POST" action="/edit_profile">
+                    <input name="email" placeholder="Email">
+                    <input name="phone" placeholder="Phone">
+                    <input name="education" placeholder="Education">
+                    <input name="skill" placeholder="Skill">
+                    <button class="btn">Done</button>
+                    <button type="button" onclick="hideForms()" class="btn cancel">Cancel</button>
+                </form>
+            </div>
+            <button onclick="showPassword()" class="btn">Change Password</button>
+            <!-- PASSWORD FORM -->
+            <div id="passwordForm" class="inline-form">
+                <form method="POST" action="/change_password">
+                    <input type="password" name="current" placeholder="Current Password">
+                    <input type="password" name="new" placeholder="New Password">
+                    <button class="btn">Change</button>
+                    <button type="button" onclick="hideForms()" class="btn cancel">Cancel</button>
+                </form>
+            </div>
+            <a href="/chat" class="btn">Open Chat</a>
+            <a href="/delete_account" class="btn danger">Delete Account</a>
+            <a href="/logout" class="btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- CENTER -->
+    <div class="profile-center">
+        <h2>Requested Mentors</h2>
+
+        {% if mentors %}
+            {% for m in mentors %}
+            <a href="/mentor/{{m.user2}}" class="mentor-link">
+                <div class="mentor-item">
+                    <p><b>Mentor:</b> {{m.user2}}</p>
+                    <p><b>Request Type:</b> {{m.request_type}}</p>
+
+                    <p>
+                        <b>Status:</b>
+                        {% if m.status == "pending" %}
+                        <span class="pending">Pending</span>
+                        {% elif m.status == "accepted" %}
+                        <span class="accepted">Accepted</span>
+                        {% elif m.status == "rejected" %}
+                        <span class="rejected">Rejected</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </a>
+            {% endfor %}
+        {% else %}
+            <p>No mentor requests yet</p>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT -->
+    <div class="profile-right">
+        <h2>Mentor Requests</h2>
+
+        {% for r in requests %}
+        <div class="request-card">
+            <p><b>{{r.user1}}</b> sent a request</p>
+            <p>Type: {{r.request_type}}</p>
+
+            <a href="/accept_request/{{r.id}}" class="btn">Accept</a>
+            <a href="/reject_request/{{r.id}}" class="btn danger">Reject</a>
+        </div>
+        {% endfor %}
+    </div>
+
+<script>
+
+function showEdit(){
+    document.getElementById("editForm").style.display="block"
+    document.getElementById("passwordForm").style.display="none"
+}
+
+function showPassword(){
+    document.getElementById("passwordForm").style.display="block"
+    document.getElementById("editForm").style.display="none"
+}
+
+function hideForms(){
+    document.getElementById("editForm").style.display="none"
+    document.getElementById("passwordForm").style.display="none"
+}
+</script>
+
+
+</body>
+</html>

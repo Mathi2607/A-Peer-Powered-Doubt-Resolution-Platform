@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="chat-body">
+
+<div class="chat-wrapper">
+
+    <!-- LEFT SIDE (CHAT LIST) -->
+    <div class="chat-list">
+        <h3>Your Chats</h3>
+
+        <div class="chat-scroll">
+            {% for c in chats %}
+            <a href="/chat/{{c.chat_user}}" class="chat-user">
+                <div class="chat-card">
+                    👤 {{c.chat_user}}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE (CHAT WINDOW) -->
+    <div class="chat-main">
+
+        {% if other %}
+        <h2>Chat with {{other}}</h2>
+
+        <div class="chat-box">
+            {% for m in messages %}
+                <div class="message {% if m.sender == user.username %}right{% else %}left{% endif %}">
+                    <b>{{m.sender}}:</b> {{m.message}}
+                </div>
+            {% endfor %}
+        </div>
+
+        <form method="POST" action="/send/{{other}}">
+            <input name="message" placeholder="Type message..." required>
+            <button class="btn">Send</button>
+        </form>
+
+        {% else %}
+        <div class="empty-chat">
+            <h2>Select a chat to start messaging</h2>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
